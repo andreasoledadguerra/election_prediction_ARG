@@ -124,5 +124,52 @@ docker compose up -d
 
 ---
 
+## 3. Autenticación y obtención del token
+
+**Ver:** 
+
+https://github.com/andreasoledadguerra/election_prediction_ARG/blob/feature/research/src/repositories/resultados_mininterior_gob_ar/README.md#autenticaci%C3%B3n
 
 
+## 4. Función paramétrica para consultar la API
+
+Crear una *función paramétrica** que consulte el endpoint principal de ñaAPI, con todos los parámetros relevantes configurables.
+
+---
+
+## 5. Clase APIDatosGobArRepository`
+
+Crear la clase `APIDatosGobArRepository, objeto que realiza las llamadas a la API, **reemplazando la función paramétrica* del milestone anterior.
+
+---
+
+## 6. Extracción masiva y concurrente
+
+Segundo método que **reutiliza el primero** para extraer todos los datos de la API.
+
+**Ejecución:** el script se corre desde `main.py` y extrae todos los datos de la API bajo parámetros determinados.
+
+```bash
+python main.py
+```
+
+**Especificaciones técnicas:**
+
+1. El método debe utilizar el método paramétrico creado anteriormente.
+2. Usar **`httpx`** para realizar las consultas de forma **concurrente** (en lugar de `requests`).
+3. Usar `MAX_CONCURRENT=2` con un **`asyncio.Sempaphore`** para extraer todos los datos de la API.
+
+
+## 7. Almacenamiento en MOngoDB
+
+**Tareas:**
+
+-Agregar un servicio **MongoDB** al `docker-compose.yml`.
+-Extraer los datos de la API **variando todos los parámtros relevantes** con un **mecanismo para evitar duplicados**.
+
+
+## Licenica
+
+**Todos los derechos reservados.** No se concede licencia para usar, copiar, modificar ni distribuir este código sin autorización previa y por escrito del titular de los derechos.
+
+Los datos electorales pertenecen al Ministerio del Interior de la República Argentina y se rigen  por sus propios términos de uso.
