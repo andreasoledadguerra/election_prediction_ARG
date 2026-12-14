@@ -2,7 +2,7 @@
 
 🇦🇷 Español
 
-Proyecto de investigación y extracción de datos electorales de Argentina,orientado a construir una base para la `redicción de resultados electorales. Los datos se obtienen de la API de resultados del MInisterio del Interior (datos.gob.ar / resultados.mininterior.gob.ar) y se almacenan en MongoDB.
+Proyecto de investigación y extracción de datos electorales de Argentina,orientado a construir una base para la `predicción de resultados electorales. Los datos se obtienen de la API de resultados del Ministerio del Interior (datos.gob.ar / resultados.mininterior.gob.ar) y se almacenan en MongoDB.
 
 ---
 
@@ -17,7 +17,7 @@ Proyecto de investigación y extracción de datos electorales de Argentina,orien
 
 | Paquete | Uso | 
 | --- | --- |
-| `httpx`| CLiente HTTP asíncrono para las consultas concurrentes |
+| `httpx`| Cliente HTTP asíncrono para las consultas concurrentes |
 | `pymongo`| Persistencia de las respuestas en MongoDB |
 | `python-dotenv` | Carga de variables de entorno desde `.env`|
 
@@ -26,7 +26,7 @@ Proyecto de investigación y extracción de datos electorales de Argentina,orien
 1. **Clonar el repositorio y pasar a `develop`:**
 
     ```bash
-    git clone https://github.com/andreasoledadguerra/elections_prediction_ARG.git
+    git clone https://github.com/andreasoledadguerra/election_prediction_ARG.git
     cd election_prediction_ARG
     git checkout develop
     ```
@@ -58,7 +58,7 @@ Proyecto de investigación y extracción de datos electorales de Argentina,orien
     docker compose ps    #verificar que postgres y mongo estés en modo 'running'
     ```
 
-6. **Ejecutar la exxtracción:**
+6. **Ejecutar la extracción:**
 
     ```bash
     python main.py
@@ -88,23 +88,25 @@ election_prediction_ARG/
 |── README.md
 |── README.eng.md
 
+```
+
 ## 1. Research y exploración de la API
 
 **Objetivo:** explorar `datos.gob.ar`y la API de resultados del Mininterior, detallar qué datos se pueden obtener y acceder a la totalidad de los datos para un año electoral concreto.
 
 **Tareas:**
 
-- Explorar [datos.gob.ar](https://adtos.gob.ar) y documentar qué ofrece la API.
-- Descargar el archivo `.yalm`(OpenAPI) de la documentación en <https://resultados.mininterior.gob.ar/desarrollo> y visualizarlo en [Swagger Editor] (https://editor.swagger.io).
+- Explorar [datos.gob.ar](https://datos.gob.ar) y documentar qué ofrece la API.
+- Descargar el archivo `.yalm`(OpenAPI) de la documentación en <https://resultados.mininterior.gob.ar/desarrollo> y visualizarlo en [Swagger Editor](https://editor.swagger.io).
 -Documentar qué se puede obtener de la API : endpoints, parámetros obligatorios y opcionales, campos devueltos y estructura de las respuestas.
 - Acceder a **todos los datos de un año electoral concreto**.
 - Analizar qué se puede hacer con esos datos:
-  - Obtenerlos **a mano** (curls / Postman / Sawagger).
+  - Obtenerlos **a mano** (curls / Postman / Swagger).
   - Identificar qué datos son útiles para la predicción y cómo usarlos.
   - Listar los campos que trae cada respuesta.
 
 
-**Entregable:** documento con el análisis de enpoints, parámetros y campos.
+**Entregable:** documento con el análisis de endpoints, parámetros y campos.
 
 
 ## 2. Infraestructura con Docker Compose
@@ -113,7 +115,7 @@ Se provee un `docker-compose.yml`con los servicios necesarios
 
 **Requisitos:**
 
-- **PostrgreSQL** 
+- **PostgreSQL** 
 - **MongoDB** para almacenar las respuestas crudas de la API
 
 Levantar los servicios:
@@ -139,7 +141,7 @@ Crear una *función paramétrica** que consulte el endpoint principal de ñaAPI,
 
 ## 5. Clase APIDatosGobArRepository`
 
-Crear la clase `APIDatosGobArRepository, objeto que realiza las llamadas a la API, **reemplazando la función paramétrica* del milestone anterior.
+Crear la clase `APIDatosGobArRepository`, objeto que realiza las llamadas a la API, **reemplazando la función paramétrica** del milestone anterior.
 
 ---
 
@@ -157,15 +159,15 @@ python main.py
 
 1. El método debe utilizar el método paramétrico creado anteriormente.
 2. Usar **`httpx`** para realizar las consultas de forma **concurrente** (en lugar de `requests`).
-3. Usar `MAX_CONCURRENT=2` con un **`asyncio.Sempaphore`** para extraer todos los datos de la API.
+3. Usar `MAX_CONCURRENT=2` con un **`asyncio.Semaphore`** para extraer todos los datos de la API.
 
 
-## 7. Almacenamiento en MOngoDB
+## 7. Almacenamiento en MongoDB
 
 **Tareas:**
 
--Agregar un servicio **MongoDB** al `docker-compose.yml`.
--Extraer los datos de la API **variando todos los parámtros relevantes** con un **mecanismo para evitar duplicados**.
+- Agregar un servicio **MongoDB** al `docker-compose.yml`.
+- Extraer los datos de la API **variando todos los parámetros relevantes** con un **mecanismo para evitar duplicados**.
 
 
 ## Licenica
