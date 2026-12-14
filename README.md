@@ -1,6 +1,6 @@
 # Election Prediction ARG
 
-🇦🇷 Español
+(Español)
 
 Proyecto de investigación y extracción de datos electorales de Argentina,orientado a construir una base para la `predicción de resultados electorales. Los datos se obtienen de la API de resultados del Ministerio del Interior (datos.gob.ar / resultados.mininterior.gob.ar) y se almacenan en MongoDB.
 
@@ -130,7 +130,7 @@ docker compose up -d
 
 **Ver:** 
 
-https://github.com/andreasoledadguerra/election_prediction_ARG/blob/feature/research/src/repositories/resultados_mininterior_gob_ar/README.md#autenticaci%C3%B3n
+[Auteticación](src/repositories/resultados_mininterior_gob_ar/README.md)
 
 
 ## 4. Función paramétrica para consultar la API
